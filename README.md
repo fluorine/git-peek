@@ -2,6 +2,9 @@
 
 Draws a small branch and commit graph of the current Git repository inline in the chat. Use it to check the state of the branches while you talk about commits, merges, pushes or releases.
 
+<img width="606" height="403" alt="image" src="https://github.com/user-attachments/assets/da3699b1-f7de-4165-b64d-d84b78b94328" />
+
+
 ## Install
 
 ```
