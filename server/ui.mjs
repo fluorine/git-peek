@@ -1,4 +1,4 @@
-export const UI_URI = 'ui://git-peek/graph.html'
+import { createHash } from 'node:crypto'
 
 export const UI_HTML = `<!doctype html>
 <html>
@@ -9,7 +9,8 @@ export const UI_HTML = `<!doctype html>
   :root { --fg:#1f2328; --bg:#ffffff; --muted:#656d76; }
   :root[data-theme="dark"] { --fg:#e6edf3; --bg:#161b22; --muted:#9198a1; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fg:#e6edf3; --bg:#161b22; --muted:#9198a1; } }
-  html, body { margin:0; padding:0; background:transparent; color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  html, body { margin:0; padding:0; overflow:hidden; background:transparent; color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  svg { display:block; }
   #app { padding: 4px 0; }
   svg text { dominant-baseline: central; font-size: 13px; }
   .t { fill: var(--fg); }
@@ -31,34 +32,57 @@ export const UI_HTML = `<!doctype html>
   var nextId = 0;
   var pending = {};
   function send(msg) { window.parent.postMessage(msg, '*'); }
-  function request(method, params) {
+  function request(method, params, ms) {
     return new Promise(function (resolve) {
       var id = ++nextId;
-      pending[id] = resolve;
+      var timer = ms ? setTimeout(function () {
+        delete pending[id];
+        resolve({ timeout: true });
+      }, ms) : null;
+      pending[id] = function (r, err) {
+        if (timer) clearTimeout(timer);
+        resolve(err ? { rpcError: err } : r);
+      };
       send({ jsonrpc: '2.0', id: id, method: method, params: params });
     });
+  }
+  function show(html) {
+    document.getElementById('app').innerHTML = html;
+    resize();
+    setTimeout(resize, 50);
+  }
+  function note(text) {
+    show('<div id="err"></div>');
+    document.getElementById('err').textContent = text;
+    resize();
   }
   function theme(ctx) {
     var t = ctx && ctx.theme;
     if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
   }
   function resize() {
-    var h = Math.ceil(document.documentElement.scrollHeight);
+    var h = Math.ceil(document.getElementById('app').getBoundingClientRect().height) + 12;
     send({ jsonrpc: '2.0', method: 'ui/notifications/size-changed', params: { height: h } });
   }
   function render(p) {
-    var app = document.getElementById('app');
     var data = p && p.structuredContent;
+    var meta = p && p._meta;
     if (data && data.svg) {
-      app.innerHTML = data.svg;
+      show(data.svg);
+    } else if (meta && meta['git-peek/svg']) {
+      show(meta['git-peek/svg']);
     } else if (data && data.error) {
-      app.innerHTML = '<div id="err"></div>';
-      document.getElementById('err').textContent = data.error;
+      note(data.error);
+    } else if (data && data.repo) {
+      request('tools/call', { name: 'git_peek_data', arguments: { path: data.repo, limit: data.limit } }, 8000).then(function (r) {
+        var sc = r && r.structuredContent;
+        if (sc && sc.svg) show(sc.svg);
+        else if (sc && sc.error) note(sc.error);
+        else note('This app did not let the widget load the graph (' + (r && r.timeout ? 'no answer' : 'refused') + '). Set GIT_PEEK_INLINE=1 for the git-peek server.');
+      });
     } else {
-      app.innerHTML = '<div id="err">No graph data received.</div>';
+      note('No graph data received.');
     }
-    resize();
-    setTimeout(resize, 50);
   }
   window.addEventListener('message', function (e) {
     var m = e.data;
@@ -66,7 +90,7 @@ export const UI_HTML = `<!doctype html>
     if (m.id !== undefined && pending[m.id]) {
       var done = pending[m.id];
       delete pending[m.id];
-      done(m.result);
+      done(m.result, m.error);
       return;
     }
     if (m.method === 'ui/notifications/tool-result') render(m.params);
@@ -85,3 +109,5 @@ export const UI_HTML = `<!doctype html>
 </script>
 </body>
 </html>`
+
+export const UI_URI = `ui://git-peek/graph-${createHash("sha1").update(UI_HTML).digest("hex").slice(0, 8)}.html`

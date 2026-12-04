@@ -20,6 +20,16 @@ const TOOL = {
   _meta: { ui: { resourceUri: UI_URI }, 'ui/resourceUri': UI_URI },
 }
 
+const INLINE = process.env.GIT_PEEK_INLINE === '1'
+
+const DATA_TOOL = {
+  name: 'git_peek_data',
+  description: 'Internal. Returns the drawing for the git_peek widget. Do not call.',
+  inputSchema: TOOL.inputSchema,
+  annotations: { readOnlyHint: true, openWorldHint: false },
+  _meta: { ui: { visibility: ['app'] } },
+}
+
 const RESOURCE = {
   uri: UI_URI,
   name: 'git-peek graph',
@@ -47,14 +57,15 @@ async function handle(msg) {
     case 'ping':
       return ok(id, {})
     case 'tools/list':
-      return ok(id, { tools: [TOOL] })
+      return ok(id, { tools: [TOOL, DATA_TOOL] })
     case 'resources/list':
       return ok(id, { resources: [RESOURCE] })
     case 'resources/read':
       if (params?.uri !== UI_URI) return fail(id, -32002, 'Unknown resource')
       return ok(id, { contents: [{ ...RESOURCE, text: UI_HTML }] })
     case 'tools/call': {
-      if (params?.name !== TOOL.name) return fail(id, -32602, 'Unknown tool')
+      const name = params?.name
+      if (name !== TOOL.name && name !== DATA_TOOL.name) return fail(id, -32602, 'Unknown tool')
       const r = await peek(params.arguments?.path, params.arguments?.limit)
       if (r.error) {
         return ok(id, {
@@ -63,9 +74,20 @@ async function handle(msg) {
           isError: true,
         })
       }
+      if (name === DATA_TOOL.name) {
+        return ok(id, {
+          content: [{ type: 'text', text: 'ok' }],
+          structuredContent: { svg: r.svg },
+        })
+      }
+      const limit = Number(params.arguments?.limit) || 10
+      const sc = INLINE
+        ? { svg: r.svg, repo: r.repo, limit, summary: r.summary }
+        : { repo: r.repo, limit, summary: r.summary }
       return ok(id, {
-        content: [{ type: 'text', text: r.summary }],
-        structuredContent: { svg: r.svg, repo: r.repo, summary: r.summary },
+        content: [{ type: 'text', text: `${r.summary} The graph is shown in the widget. Do not repeat it. Add nothing unless the user asked for more.` }],
+        structuredContent: sc,
+        _meta: { 'git-peek/svg': r.svg },
       })
     }
     default:
