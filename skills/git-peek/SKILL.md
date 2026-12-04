@@ -8,6 +8,15 @@ argument-hint: "[folder of the repository]"
 
 Draw one inline graph of the repository. Do not add buttons.
 
+## 0. Use the tool when it exists
+
+The plugin has an MCP tool named `git_peek`. It reads Git and draws the graph in code, so it costs almost no tokens. Use it first:
+
+1. If the tool is not loaded, call `ToolSearch` with the query `git_peek`.
+2. Call `git_peek` with `path` set to the folder in the arguments. Leave `path` out for the session folder. Set `limit` only when the user asks for more commits.
+3. The widget shows the graph. Add nothing more, or at most one short sentence about the branch.
+4. If the tool is missing or fails because Node is not installed, do sections 1 to 3 below by hand. If the tool says the folder is not a Git repository, tell the user and stop.
+
 Usage: `/git-peek` draws the session folder. `/git-peek C:\Repository\nm-valueset-api` draws that folder. Any folder inside a repository works.
 
 ## 1. Read the repository

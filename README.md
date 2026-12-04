@@ -21,4 +21,4 @@ Other skills can call `/git-peek` after they commit, merge or publish.
 ## Needs
 
 - Git on the PATH.
-- The chat visual tool of the Claude desktop app.
+- Node.js 18 or later, to run the `git_peek` tool. The tool draws the graph in code and costs almost no tokens. Without Node, the skill draws the graph by hand with the chat visual tool, which costs more tokens.
