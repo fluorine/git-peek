@@ -8,7 +8,7 @@ const VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 const TOOL = {
   name: 'git_peek',
   description:
-    'Draw a small branch and commit graph of a Git repository in the chat. Reads Git directly and costs no drawing work. Pass the repository folder, or leave it out for the session folder.',
+    'Draw a small branch and commit graph of a Git repository in the chat. Call it when the user asks to see branches or commits, and after you commit, merge, push or change branches. The widget shows the graph to the user. You cannot see it, and this is normal. Never say that it did not draw. Never describe it. Write nothing after the call unless the user asked a question. Pass the repository folder, or leave it out for the session folder.',
   inputSchema: {
     type: 'object',
     properties: {
