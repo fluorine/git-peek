@@ -85,7 +85,7 @@ async function handle(msg) {
         ? { svg: r.svg, repo: r.repo, limit, summary: r.summary }
         : { repo: r.repo, limit, summary: r.summary }
       return ok(id, {
-        content: [{ type: 'text', text: `${r.summary} The graph is shown in the widget. Do not repeat it. Add nothing unless the user asked for more.` }],
+        content: [{ type: 'text', text: `${r.summary} The graph is drawn for the user in a widget. You cannot see the widget, and this is normal. Do not say that it did not draw. Do not describe the graph. Write nothing more unless the user asked a question.` }],
         structuredContent: sc,
         _meta: { 'git-peek/svg': r.svg },
       })
