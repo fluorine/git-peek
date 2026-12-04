@@ -110,4 +110,4 @@ export const UI_HTML = `<!doctype html>
 </body>
 </html>`
 
-export const UI_URI = `ui://git-peek/graph-${createHash("sha1").update(UI_HTML).digest("hex").slice(0, 8)}.html`
+export const UI_URI = `ui://git-peek/app/git-graph-${createHash("sha1").update(UI_HTML).digest("hex").slice(0, 8)}`

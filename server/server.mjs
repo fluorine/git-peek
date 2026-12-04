@@ -17,7 +17,7 @@ const TOOL = {
     },
   },
   annotations: { readOnlyHint: true, openWorldHint: false },
-  _meta: { ui: { resourceUri: UI_URI }, 'ui/resourceUri': UI_URI },
+  _meta: { ui: { resourceUri: UI_URI, visibility: ['model', 'app'] } },
 }
 
 const INLINE = process.env.GIT_PEEK_INLINE === '1'
@@ -32,7 +32,8 @@ const DATA_TOOL = {
 
 const RESOURCE = {
   uri: UI_URI,
-  name: 'git-peek graph',
+  name: 'Git Peek',
+  description: 'Git peek graph UI (MCP Apps HTML resource)',
   mimeType: 'text/html;profile=mcp-app',
 }
 
