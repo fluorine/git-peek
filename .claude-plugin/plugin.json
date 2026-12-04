@@ -1,6 +1,6 @@
 {
   "name": "git-peek",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Draws a small branch and commit graph of a Git repository inline in the chat.",
   "license": "MIT",
   "author": { "name": "fluorine" },

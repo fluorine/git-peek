@@ -189,10 +189,18 @@ export async function peek(path, limit = 10) {
     git(root, ['for-each-ref', '--format=%(refname:short)%1f%(upstream:short)%1f%(upstream:track)', 'refs/heads']),
   ])
   if (!log || !log.trim()) return { error: `No commits in ${root}` }
-  const cs = log.split('\n').filter(Boolean).map(line => {
-    const [h, p, sh, s, ar, d] = line.split('\x1f')
-    return { h, p: p ? p.split(' ') : [], sh, s, ar, d: d || '' }
-  })
+  const parse = text =>
+    text.split('\n').filter(Boolean).map(line => {
+      const [h, p, sh, s, ar, d] = line.split('\x1f')
+      return { h, p: p ? p.split(' ') : [], sh, s, ar, d: d || '' }
+    })
+  const cs = parse(log)
+  const head = (await git(root, ['rev-parse', 'HEAD']))?.trim()
+  if (head && !cs.some(c => c.h === head)) {
+    const more = await git(root, ['log', '-3', '--pretty=format:%H%x1f%P%x1f%h%x1f%s%x1f%ar%x1f%D', 'HEAD'])
+    const seen = new Set(cs.map(c => c.h))
+    for (const c of parse(more || '')) if (!seen.has(c.h)) cs.push(c)
+  }
   const locals = new Set()
   const tracking = new Map()
   for (const line of (refs || '').split('\n').filter(Boolean)) {

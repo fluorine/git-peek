@@ -61,8 +61,8 @@ async function handle(msg) {
     case 'resources/list':
       return ok(id, { resources: [RESOURCE] })
     case 'resources/read':
-      if (params?.uri !== UI_URI) return fail(id, -32002, 'Unknown resource')
-      return ok(id, { contents: [{ ...RESOURCE, text: UI_HTML }] })
+      if (!String(params?.uri).startsWith('ui://git-peek/')) return fail(id, -32002, 'Unknown resource')
+      return ok(id, { contents: [{ ...RESOURCE, uri: params.uri, text: UI_HTML }] })
     case 'tools/call': {
       const name = params?.name
       if (name !== TOOL.name && name !== DATA_TOOL.name) return fail(id, -32602, 'Unknown tool')
