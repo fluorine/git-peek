@@ -1,0 +1,5 @@
+{
+  "name": "git-peek",
+  "owner": { "name": "fluorine" },
+  "plugins": [{ "name": "git-peek", "source": "./" }]
+}
