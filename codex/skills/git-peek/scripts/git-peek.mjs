@@ -21,9 +21,9 @@ if (result.error) { console.error(result.error); process.exit(1) }
 const output = resolve(options['--output'])
 const imagePath = options['--image'] ? resolve(options['--image']) : null
 if (imagePath === output) { console.error('HTML and image paths must differ.'); process.exit(2) }
-const fragment = `<div id="git-peek-graph" style="width:100%;overflow-x:auto;color:var(--foreground)">
+const fragment = `<div id="git-peek-graph" style="width:100%;color:var(--foreground)">
 <style>
-#git-peek-graph svg { display:block; min-width:680px; --fg:var(--foreground); --bg:var(--background); --muted:var(--muted-foreground); font-family:system-ui,sans-serif }
+#git-peek-graph svg { display:block; width:100%; height:auto; --fg:var(--foreground); --bg:var(--background); --muted:var(--muted-foreground); font-family:system-ui,sans-serif }
 #git-peek-graph svg text { dominant-baseline:central; font-size:13px }
 #git-peek-graph .t { fill:var(--fg) } #git-peek-graph .b { font-weight:600 } #git-peek-graph .m { fill:var(--muted); font-size:12px }
 #git-peek-graph .e { fill:none; stroke-width:2 } #git-peek-graph .d { stroke-dasharray:3 4 } #git-peek-graph .n { stroke-width:2 }
