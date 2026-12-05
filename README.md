@@ -63,6 +63,6 @@ codex plugin marketplace add .
 codex plugin add git-peek-codex@git-peek
 ```
 
-Restart Codex or start a new session to pick up the plugin. Once this version has been pushed to GitHub, `codex plugin marketplace add fluorine/git-peek` can be used in place of the local path. The Codex and Claude packages share version `0.3.5`; their interfaces and features are not identical. The Codex graph works with Git and Node.js; the optional PNG feature additionally needs the `sharp` dependency installed in the installed plugin skill directory with `npm install --omit=dev`. The Get image button requests a follow-up; if the widget cannot be seen, ask Codex to show the graph as an image.
+Restart Codex or start a new session to pick up the plugin. Once this version has been pushed to GitHub, `codex plugin marketplace add fluorine/git-peek` can be used in place of the local path. The Codex and Claude packages share version `0.3.6`; their interfaces and features are not identical. The Codex graph works with Git and Node.js; the optional PNG feature additionally needs the `sharp` dependency installed in the installed plugin skill directory with `npm install --omit=dev`. The Get image button requests a follow-up; if the widget cannot be seen, ask Codex to show the graph as an image.
 
 The repo marketplace is separate from the public ChatGPT and Codex Plugins Directory. Public listing requires a submission and review through OpenAI's plugin submission process.
