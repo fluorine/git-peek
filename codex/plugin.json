@@ -3,11 +3,18 @@
   "name": "git-peek-codex",
   "version": "0.3.6",
   "description": "Show a compact Git branch and commit graph in Codex.",
-  "author": { "name": "fluorine", "url": "https://github.com/fluorine" },
+  "author": {
+    "name": "fluorine",
+    "url": "https://github.com/fluorine"
+  },
   "homepage": "https://github.com/fluorine/git-peek",
   "repository": "https://github.com/fluorine/git-peek",
   "license": "MIT",
-  "keywords": ["git", "history", "graph"],
+  "keywords": [
+    "git",
+    "history",
+    "graph"
+  ],
   "extensions": {
     "com.openai": {
       "requires_local_executor": true,
@@ -17,9 +24,16 @@
         "longDescription": "View a compact graph of local Git branches, commits and tags. Git and Node.js must be available on the local computer. The optional PNG image fallback requires an additional npm dependency. The interactive visualization is not available in every Codex client.",
         "developerName": "fluorine",
         "category": "Developer Tools",
-        "capabilities": ["Read"],
+        "capabilities": [
+          "Read"
+        ],
         "websiteURL": "https://github.com/fluorine/git-peek",
-        "defaultPrompt": ["Show me the Git history graph for this repository."]
+        "defaultPrompt": [
+          "Show me the Git history graph for this repository."
+        ],
+        "supportURL": "https://github.com/fluorine/git-peek/issues",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
       }
     }
   }
