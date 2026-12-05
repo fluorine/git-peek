@@ -25,3 +25,31 @@ Other skills can call `/git-peek` after they commit, merge or publish.
 
 - Git on the PATH.
 - Node.js 18 or later, to run the `git_peek` tool. The tool draws the graph in code and costs almost no tokens. Without Node, the skill draws the graph by hand with the chat visual tool, which costs more tokens.
+
+## Codex
+
+A Codex skill is included in `codex/skills/git-peek`. Copy that directory to `~/.codex/skills/git-peek`, then start a new Codex session so the skill is discovered. Ask Codex to use `$git-peek`, optionally naming a repository folder. Git and Node.js 18 or newer must be on PATH.
+
+The skill can generate an HTML graph and a separate PNG link, with a compact text graph as a fallback. Some Codex chats display the visualization marker as literal text. A local PNG link worked in one remote mobile test; other environments may differ. Text mode passes the displayed history through the model. The graph is a snapshot; request another view after changes. Claude's plugin and MCP server remain available as before.
+
+For a direct smoke test from the repository root, run:
+
+```powershell
+node codex/skills/git-peek/scripts/git-peek.mjs --path . --output ./git-peek-output.html
+```
+
+Choose a new output filename each time; the script does not overwrite existing files.
+
+The renderer reads Git history locally and writes the graph directly to the HTML file. Its standard output contains only the output path and a short repository status, so drawing the graph does not require sending commit history or SVG markup through the model. Asking Codex to interpret history can require additional reads and tokens. Run `node --test codex/test.mjs` to check the Codex renderer against a small branched and merged repository.
+
+### Experimental image link
+
+The Codex renderer can also save a PNG snapshot. Install its optional image dependency once with `npm install --omit=dev` in `codex/skills/git-peek` (or the installed skill folder), then run:
+
+```powershell
+node codex/skills/git-peek/scripts/git-peek.mjs --path . --output ./graph.html --image ./graph.png
+```
+
+Generate the PNG only when requested, and present a separate link outside the widget. A local PNG link worked in one remote mobile test; use the text graph if it is unavailable. The PNG is static and does not include interactive tooltips.
+
+[Git History Viewer](https://github.com/peekaboo-develop/git-history-viewer) is another local-first Git graph and MCP project. It is a public alpha and runs a local browser viewer; its mobile Codex integration has not been verified.
