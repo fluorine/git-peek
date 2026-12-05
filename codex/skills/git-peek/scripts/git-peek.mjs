@@ -85,7 +85,7 @@ if (imagePath) {
     await mkdir(dirname(imagePath), { recursive: true })
     await writeFile(imagePath, png, { flag: 'wx' })
   } catch (error) {
-    console.error(error.code === 'EEXIST' ? `Output already exists: ${imagePath}` : `Could not create image: ${error.message}`)
+    console.error(error.code === 'EEXIST' ? `Output already exists: ${imagePath}` : error.code === 'ERR_MODULE_NOT_FOUND' ? 'PNG support is not installed. Run npm ci --omit=dev in the git-peek skill directory.' : `Could not create image: ${error.message}`)
     process.exit(1)
   }
 }

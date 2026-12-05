@@ -2,5 +2,25 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "git-peek-codex",
   "version": "0.3.6",
-  "description": "Show a compact Git branch and commit graph in Codex."
+  "description": "Show a compact Git branch and commit graph in Codex.",
+  "author": { "name": "fluorine", "url": "https://github.com/fluorine" },
+  "homepage": "https://github.com/fluorine/git-peek",
+  "repository": "https://github.com/fluorine/git-peek",
+  "license": "MIT",
+  "keywords": ["git", "history", "graph"],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Git Peek",
+        "shortDescription": "Peek at Git history",
+        "longDescription": "View a compact graph of local Git branches, commits and tags. Git and Node.js must be available on the local computer. The optional PNG image fallback requires an additional npm dependency. The interactive visualization is not available in every Codex client.",
+        "developerName": "fluorine",
+        "category": "Developer Tools",
+        "capabilities": ["Read"],
+        "websiteURL": "https://github.com/fluorine/git-peek",
+        "defaultPrompt": ["Show me the Git history graph for this repository."]
+      }
+    }
+  }
 }

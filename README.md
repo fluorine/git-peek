@@ -44,7 +44,7 @@ The renderer reads Git history locally and writes the graph directly to the HTML
 
 ### Experimental image link
 
-The Codex renderer can also save a PNG snapshot. Install its optional image dependency once with `npm install --omit=dev` in `codex/skills/git-peek` (or the installed skill folder), then run:
+The Codex renderer can also save a PNG snapshot. When requested, the skill installs its locked optional image dependency if necessary (`npm ci --omit=dev --ignore-scripts` in the installed skill directory). This needs npm, network access, and write access to that directory. To run it directly:
 
 ```powershell
 node codex/skills/git-peek/scripts/git-peek.mjs --path . --output ./graph.html --image ./graph.png
@@ -63,6 +63,6 @@ codex plugin marketplace add .
 codex plugin add git-peek-codex@git-peek
 ```
 
-Restart Codex or start a new session to pick up the plugin. Once this version has been pushed to GitHub, `codex plugin marketplace add fluorine/git-peek` can be used in place of the local path. The Codex and Claude packages share version `0.3.6`; their interfaces and features are not identical. The Codex graph works with Git and Node.js; the optional PNG feature additionally needs the `sharp` dependency installed in the installed plugin skill directory with `npm install --omit=dev`. The Get image button requests a follow-up; if the widget cannot be seen, ask Codex to show the graph as an image.
+Restart Codex or start a new session to pick up the plugin. Once this version has been pushed to GitHub, `codex plugin marketplace add fluorine/git-peek` can be used in place of the local path. The Codex and Claude packages share version `0.3.6`; their interfaces and features are not identical. The Codex graph works with Git and Node.js; the optional PNG feature additionally needs the `sharp` dependency, which the skill installs on request with `npm ci --omit=dev --ignore-scripts` in its installed directory. The Get image button requests a follow-up; if the widget cannot be seen, ask Codex to show the graph as an image.
 
 The repo marketplace is separate from the public ChatGPT and Codex Plugins Directory. Public listing requires a submission and review through OpenAI's plugin submission process.

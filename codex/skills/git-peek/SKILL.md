@@ -13,6 +13,6 @@ For clients supporting this visualization surface, put the following reference o
 
 `visualize{"path":"<absolute-html-path>"}`
 
-Only generate a PNG when the user requests an image or image link. Add `--image <absolute-new-png-path>` to the command and provide a separate Markdown link: `[Open graph image](<absolute-png-path>)`. PNG creation requires `npm install --omit=dev` in the skill directory. The image is a static snapshot without hover details. A local image link worked in one remote mobile test; other environments may differ.
+Only generate a PNG when the user requests an image or image link. Add `--image <absolute-new-png-path>` to the command and provide a separate Markdown link: `[Open graph image](<absolute-png-path>)`. If the script reports that PNG support is missing, install its locked dependency with `npm ci --omit=dev --ignore-scripts` in the skill directory, then retry with new output paths. This requires npm, network access, and permission to write to the installed skill directory; if unavailable, report the limitation and offer the text graph. Never install dependencies merely to display the HTML graph. The image is a static snapshot without hover details. A local image link worked in one remote mobile test; other environments may differ.
 
 Do not guess another repository if a command fails. Retrieve more history or status only if relevant to the user's request.
