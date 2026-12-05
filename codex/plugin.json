@@ -33,7 +33,9 @@
         ],
         "supportURL": "https://github.com/fluorine/git-peek/issues",
         "logo": "./assets/icon.png",
-        "composerIcon": "./assets/icon.png"
+        "composerIcon": "./assets/icon.png",
+        "privacyPolicyURL": "https://github.com/fluorine/git-peek/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/fluorine/git-peek/blob/main/TERMS.md"
       }
     }
   }
