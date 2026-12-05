@@ -38,6 +38,8 @@ test('renders a branched history without returning commits in stdout', () => {
     assert.match(graph, /merge feature/)
     assert.match(graph, /tag v1/)
     assert.match(graph, /<svg/)
+    const width = Number(graph.match(/viewBox="0 0 (\d+) \d+"/)[1])
+    assert.ok(width < 680, `short labels should not reserve 680 pixels: ${width}`)
     const duplicate = spawnSync(process.execPath, [script, '--path', dir, '--output', output], { encoding: 'utf8' })
     assert.equal(duplicate.status, 1)
     assert.match(duplicate.stderr, /Output already exists/)

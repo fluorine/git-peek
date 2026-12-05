@@ -21,7 +21,6 @@ const COLORS = ['#1D9E75', '#7F77DD', '#BA7517', '#D4537E', '#378ADD', '#639922'
 const RH = 36
 const TOP = 14
 const LW = 22
-const MIN_W = 680
 const MAX_CHARS = 52
 const CHAR_W = 7.4
 
@@ -93,7 +92,13 @@ function draw(cs, locals, tracking) {
   const x = l => LANE0 + l * LW
   const maxLane = Math.max(0, ...rows.map(r => Math.max(r.lane, r.before.length - 1, ...r.parents)))
   const MSG_X = x(maxLane) + 30
-  const W = Math.max(MIN_W, MSG_X + 400)
+  const contentWidth = Math.max(...cs.map((c, i) => {
+    const tags = refsOf[i].tags
+    const tag = tags.length ? 'tag ' + cut(tags[0], 16) + (tags.length > 1 ? ` +${tags.length - 1}` : '') : ''
+    const tagWidth = tag ? Math.round(tag.length * 7 + 14) + 8 : 0
+    return tagWidth + Math.ceil(Math.min(c.s.length, MAX_CHARS) * 8.2)
+  }))
+  const W = MSG_X + contentWidth + 20
   const color = l => COLORS[l % COLORS.length]
   let edges = ''
   let nodes = ''
@@ -175,7 +180,7 @@ function draw(cs, locals, tracking) {
   })
   for (const l of [...runs.keys()]) flush(l)
   const H = TOP + cs.length * RH + 6
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Git graph">${edges}${nodes}${body}${badges}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="Git graph">${edges}${nodes}${body}${badges}</svg>`
 }
 
 export async function peek(path, limit = 10) {
