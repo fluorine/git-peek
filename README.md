@@ -53,3 +53,16 @@ node codex/skills/git-peek/scripts/git-peek.mjs --path . --output ./graph.html -
 Generate the PNG only when requested, and present a separate link outside the widget. A local PNG link worked in one remote mobile test; use the text graph if it is unavailable. The PNG is static and does not include interactive tooltips.
 
 [Git History Viewer](https://github.com/peekaboo-develop/git-history-viewer) is another local-first Git graph and MCP project. It is a public alpha and runs a local browser viewer; its mobile Codex integration has not been verified.
+
+### Install the Codex plugin
+
+The repository includes a Codex marketplace at `.agents/plugins/marketplace.json` and a skills-only plugin in `codex/`. From a local clone, add it as a marketplace and install it:
+
+```powershell
+codex plugin marketplace add .
+codex plugin add git-peek-codex@git-peek
+```
+
+Restart Codex or start a new session to pick up the plugin. Once this version has been pushed to GitHub, `codex plugin marketplace add fluorine/git-peek` can be used in place of the local path. The Codex and Claude packages share version `0.3.5`; their interfaces and features are not identical. The Codex graph works with Git and Node.js; the optional PNG feature additionally needs the `sharp` dependency installed in the installed plugin skill directory with `npm install --omit=dev`. The Get image button requests a follow-up; if the widget cannot be seen, ask Codex to show the graph as an image.
+
+The repo marketplace is separate from the public ChatGPT and Codex Plugins Directory. Public listing requires a submission and review through OpenAI's plugin submission process.

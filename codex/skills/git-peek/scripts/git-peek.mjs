@@ -21,6 +21,7 @@ if (result.error) { console.error(result.error); process.exit(1) }
 const output = resolve(options['--output'])
 const imagePath = options['--image'] ? resolve(options['--image']) : null
 if (imagePath === output) { console.error('HTML and image paths must differ.'); process.exit(2) }
+const imagePrompt = JSON.stringify(`Create a PNG image of the git-peek graph for the repository at ${result.repo} and provide a link to the image.`).replaceAll('<', '\\u003c')
 const fragment = `<div id="git-peek-graph" style="width:100%;color:var(--foreground)">
 <style>
 #git-peek-graph svg { display:block; width:100%; height:auto; --fg:var(--foreground); --bg:var(--background); --muted:var(--muted-foreground); font-family:system-ui,sans-serif }
@@ -30,6 +31,8 @@ const fragment = `<div id="git-peek-graph" style="width:100%;color:var(--foregro
 #git-peek-graph .h { fill:transparent } #git-peek-graph .g { rx:4; fill-opacity:.18; stroke-width:.8 } #git-peek-graph .k { rx:4; fill:var(--fg); fill-opacity:.12; stroke:var(--muted); stroke-width:.8 }
 </style>
 ${result.svg}
+<button type="button" id="git-peek-image" class="btn btn-secondary">Get image</button>
+<span id="git-peek-image-status" role="status"></span>
 <script>
 (() => {
   const root = document.getElementById('git-peek-graph')
@@ -57,6 +60,18 @@ ${result.svg}
   }
   new ResizeObserver(fit).observe(root)
   fit()
+  document.getElementById('git-peek-image').addEventListener('click', async () => {
+    const status = document.getElementById('git-peek-image-status')
+    if (!window.openai || typeof window.openai.sendFollowUpMessage !== 'function') {
+      status.textContent = 'Ask Codex to show the graph as an image.'
+      return
+    }
+    try {
+      await window.openai.sendFollowUpMessage({ prompt: ${imagePrompt}, title: 'Create graph image' })
+    } catch {
+      status.textContent = 'Ask Codex to show the graph as an image.'
+    }
+  })
 })()
 </script>
 </div>\n`

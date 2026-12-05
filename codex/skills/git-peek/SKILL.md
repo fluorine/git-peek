@@ -7,6 +7,8 @@ For a graphical view, run `node <skill-dir>/scripts/git-peek.mjs --path <repo> -
 
 If the current client supports inline visualization fragments, show the HTML using its visualization reference. Some mobile clients display the marker as text. If inline rendering is unavailable, show a compact text graph using `git -C <folder> log --all --graph --decorate --oneline -10`.
 
+The widget's Get image button requests a PNG through a follow-up message. Below the visualization, tell the user they can ask “show the graph as an image” if the widget itself is not visible; the button is inside the widget and cannot appear when it fails to render.
+
 For clients supporting this visualization surface, put the following reference on its own line in the final response, replacing the placeholder with the generated absolute HTML path:
 
 `visualize{"path":"<absolute-html-path>"}`
