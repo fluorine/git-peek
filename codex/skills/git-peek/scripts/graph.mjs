@@ -96,7 +96,7 @@ function draw(cs, locals, tracking) {
     const tags = refsOf[i].tags
     const tag = tags.length ? 'tag ' + cut(tags[0], 16) + (tags.length > 1 ? ` +${tags.length - 1}` : '') : ''
     const tagWidth = tag ? Math.round(tag.length * 7 + 14) + 8 : 0
-    return tagWidth + Math.ceil(Math.min(c.s.length, MAX_CHARS) * 8.2)
+    return tagWidth + Math.ceil(Math.min(c.s.length, 160) * 8.2)
   }))
   const W = MSG_X + contentWidth + 20
   const color = l => COLORS[l % COLORS.length]
@@ -176,7 +176,7 @@ function draw(cs, locals, tracking) {
     const tip = [c.s, `${c.sh} · ${c.ar}`, [...refs.locals, ...refs.tags.map(t => 'tag ' + t), ...refs.remotes].join(', ')]
       .filter(Boolean)
       .join('\n')
-    body += `<g><title>${esc(tip)}</title><rect class="h" x="${MSG_X - 12}" y="${y0}" width="${W - MSG_X + 12}" height="${RH}"/>${tag}<text class="t${isHead ? ' b' : ''}" x="${tx}" y="${yc}">${esc(cut(c.s, Math.min(MAX_CHARS, room)))}</text></g>`
+    body += `<g><title>${esc(tip)}</title><rect class="h" x="${MSG_X - 12}" y="${y0}" width="${W - MSG_X + 12}" height="${RH}"/>${tag}<text class="t${isHead ? ' b' : ''}" data-subject="${esc(c.s)}" x="${tx}" y="${yc}">${esc(cut(c.s, Math.min(MAX_CHARS, room)))}</text></g>`
   })
   for (const l of [...runs.keys()]) flush(l)
   const H = TOP + cs.length * RH + 6

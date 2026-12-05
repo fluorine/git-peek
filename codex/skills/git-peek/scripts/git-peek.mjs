@@ -30,6 +30,35 @@ const fragment = `<div id="git-peek-graph" style="width:100%;color:var(--foregro
 #git-peek-graph .h { fill:transparent } #git-peek-graph .g { rx:4; fill-opacity:.18; stroke-width:.8 } #git-peek-graph .k { rx:4; fill:var(--fg); fill-opacity:.12; stroke:var(--muted); stroke-width:.8 }
 </style>
 ${result.svg}
+<script>
+(() => {
+  const root = document.getElementById('git-peek-graph')
+  const svg = root.querySelector('svg')
+  const [x, y, naturalWidth, height] = svg.getAttribute('viewBox').split(/\\s+/).map(Number)
+  const subjects = [...svg.querySelectorAll('[data-subject]')]
+  function fit() {
+    const width = Math.min(naturalWidth, root.clientWidth)
+    if (!width) return
+    svg.setAttribute('viewBox', [x, y, width, height].join(' '))
+    for (const node of subjects) {
+      const text = node.getAttribute('data-subject')
+      const available = Math.max(0, width - Number(node.getAttribute('x')) - 10)
+      node.textContent = text
+      if (node.getComputedTextLength() <= available) continue
+      let low = 0, high = text.length
+      while (low < high) {
+        const mid = Math.ceil((low + high) / 2)
+        node.textContent = text.slice(0, mid) + '…'
+        if (node.getComputedTextLength() <= available) low = mid
+        else high = mid - 1
+      }
+      node.textContent = low ? text.slice(0, low) + '…' : ''
+    }
+  }
+  new ResizeObserver(fit).observe(root)
+  fit()
+})()
+</script>
 </div>\n`
 await mkdir(dirname(output), { recursive: true })
 if (imagePath) {
